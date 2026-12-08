@@ -1,0 +1,15 @@
+# Vercel CLI 업로드에서 빼는 것(데모 전환 2026-11-17 — 비밀 · 내부 작업 파일 · 캡처).
+# Vercel 기본 제외(https://vercel.com/docs/builds/build-features#ignored-files-and-folders)에는 「.env.local」 · 「.env.*.local」만 있고
+# 다른 환경 파일은 없다 · .gitignore는 그 파일 자체만 빠질 뿐 그 규칙을 따른다는 말이 문서에 없다 — 그래서 여기에 명시한다(.gitignore와 같은 문법 · !는 다시 넣기)
+.env*
+!.env.example
+*계정*
+*.state
+.state
+# 폴더는 끝에 / 없이 적는다 — CLI는 폴더 이름에 /를 붙이지 않고 대조해 「docs/」꼴은 폴더 안을 못 뺀다(실측 2026-11-17)
+.vercel
+# 에이전트 작업 사본 · 화면 캡처 · 문서 · 빌드 캐시 — 배포에 쓰지 않는다
+.claude
+.captures
+docs
+*.tsbuildinfo

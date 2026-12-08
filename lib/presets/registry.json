@@ -1,0 +1,22 @@
+{
+  "_note": "프리셋 대장(backlog 30 · B39) — 프리셋 하나 = 테마 블록(app/presets.css의 [data-preset]) + 머리글 · 바닥글의 배치 변형 이름(components/presets/variants.tsx). PresetShell · 게이트(레이아웃 · 접근성 · 토큰 · 기능) · 캡처가 이 파일을 읽는다. 이 레포: D-B3 하나 — 화면은 페이지(app/(site))가 그린다(화면 변형 · 견본 화면 넷은 지웠다 — W1 단위 1)",
+  "presets": [
+    {
+      "id": "d-b3",
+      "name": "D-B3 — 진녹색 메뉴 띠 · 연두 단추(B2B 주문)",
+      "summary": "흰 줄(로고 · 넓은 검색 칸 · 견적함 · 장바구니 · 마이) + 진녹색 메뉴 띠(연두 「전체 분류」 단추 · 밝은 글자 메뉴) · 보조 줄 · 흰 바탕 + 회색 칸 · 모서리 중간(6 · 8px)",
+      "basis": {
+        "sian": "D3",
+        "leaf": "ddd-b2b-order-web",
+        "gallery": "Dribbble",
+        "source": "Garden & Industrial Equipment eCommerce Website",
+        "url": "https://dribbble.com/shots/27808692-Garden-Industrial-Equipment-eCommerce-Website",
+        "judgment": "시안 판정 2026-10-23 — D3"
+      },
+      "variants": {
+        "header": "d-b3",
+        "footer": "d-b3"
+      }
+    }
+  ]
+}

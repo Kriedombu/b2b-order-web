@@ -1,0 +1,469 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* 디자인 시스템 — HeroUI v3 (@heroui/styles 3.2.6). 라이트 · 다크 두 모드(규칙 5 · backlog 38) — <html data-theme class>로 고른다
+   HeroUI 테마 변수는 @layer base에 있다. 여기서 바꾸는 값은 층 밖이라 HeroUI 기본보다 앞선다.
+   그래서 라이트 블록(아래 :root)이 덮은 색은 다크에서도 남는다 — 다크 블록(:root[data-theme="dark"])이 그 색을 모두 다시 덮는다(토큰 검사가 빠진 것을 막는다) */
+:root,
+.light,
+[data-theme="light"] {
+  --background: oklch(1 0 0);
+  /* 흰 바탕 보정 — 값마다 토큰 검사(pnpm check:tokens)가 대비를 잰다 (backlog 7 · B18)
+     ① 보조 글자 — HeroUI 기본 4.0:1 → 4.5:1 이상 */
+  --muted: oklch(0.5 0.0138 285.94);
+  /* ② 입력칸 경계 — HeroUI 기본은 경계 0 · 흰 칸이 흰 바탕에 묻힌다(WCAG 1.4.11) → 1px · 3:1 이상 */
+  --field-border-width: 1px;
+  --field-border: oklch(0.64 0.0138 285.94);
+  /* ③ 강조색 — 흰 글자 4.5:1 이상(HeroUI 기본 파랑은 3.6:1) */
+  --accent: oklch(0.52 0.2 262);
+  --accent-foreground: oklch(1 0 0);
+  /* 올렸을 때 — HeroUI는 강조색에 글자색(흰색)을 10% 섞어 밝혀, 흰 글자가 4.5:1 아래로 떨어진다(D-L1 3.9:1 · W-L3 4.0:1) → 검정 10%로 어둡게 */
+  --accent-hover: color-mix(in oklab, var(--accent) 90%, black);
+  --focus: oklch(0.52 0.2 262);
+  --link: oklch(0.45 0.2 262);
+  /* ⑤ 위험색 — 흰 글자 4.5:1 이상(HeroUI 기본 #ff383c는 3.5:1) */
+  --danger: oklch(0.53 0.2 27);
+  /* ⑥ 옅은(soft) 칩 · 알림 글자 — HeroUI 기본은 --foreground와 섞은 값이라 밝은 테마 · 회색 바탕에서 4.0~4.4:1 → 고정 */
+  --accent-soft-foreground: oklch(0.42 0.17 262);
+  --success-soft-foreground: oklch(0.42 0.11 150);
+  --warning-soft-foreground: oklch(0.42 0.09 70);
+  --danger-soft-foreground: oklch(0.45 0.18 27);
+  /* 채움 단추(HeroUI .button--primary) — 칸 · 글자 · 올렸을 때. 라이트는 강조색 그대로, 다크 블록이 짙은 강조 칸 + 밝은 강조 글자로 바꾼다 */
+  --action: var(--accent);
+  --action-foreground: var(--accent-foreground);
+  --action-hover: var(--accent-hover);
+  /* 강조 단추 아래로 번지는 그림자(템플릿 D-L1 변형이 쓰던 토큰 — 이 레포는 그 변형을 지워 지금 쓰는 곳 없음). 다크 블록이 끈다 */
+  --accent-glow: 0 12px 20px -10px
+    color-mix(in oklab, var(--accent) 80%, transparent);
+  /* ⑧ 카드 모서리 — 컨트롤 모서리(--radius)와 따로 정할 수 있게(작은 --radius 테마에서 카드만 둥글게 · 반대도) */
+  --card-radius: min(32px, calc(var(--radius) * 3));
+
+  /* 자리표시 그림 색(backlog 15 · B9 · components/kit/placeholder.tsx) — 프리셋이 덮는다
+     표지형 여섯 색은 흰 글자와 7.7:1 이상(장식이라 aria-hidden이지만 글자는 읽히게) */
+  --placeholder-1: #2f4858;
+  --placeholder-2: #6b3e26;
+  --placeholder-3: #3d5a3d;
+  --placeholder-4: #4b3f72;
+  --placeholder-5: #7a2e3a;
+  --placeholder-6: #2d4a6e;
+  --placeholder-fg: #ffffff;
+  --placeholder-radius: 0.375rem;
+  /* 사진형 바탕 두 색(줄무늬 아래 그러데이션) */
+  --photo-a: #2b3138;
+  --photo-b: #56606b;
+
+  /* 프리셋 변형이 쓰는 토큰의 기본값(backlog 31 · B38 · components/presets) — 블록이 없는 프리셋(base)에서도 변형이 그려지게.
+     프리셋 블록(app/presets.css)이 덮는다. 쌍마다 토큰 검사가 대비를 잰다
+     짙은 첫 화면 칸(배너 넘김) · 그 위 보조 글자 · 딱지 */
+  --hero: oklch(0.3 0.03 262);
+  --hero-deep: oklch(0.22 0.03 262);
+  --hero-foreground: oklch(1 0 0);
+  --hero-muted: oklch(0.82 0.02 262);
+  --hero-tag: oklch(0.38 0.05 262);
+  --hero-tag-foreground: oklch(0.93 0.03 262);
+  /* 옅은 칸(오른쪽 내 현황 칸 · 묶음 카드) · 옅은 띠(첫 화면 · 상세 머리) · 큰 칸 모서리 */
+  --panel: var(--surface-secondary);
+  --band: var(--surface-secondary);
+  --panel-radius: var(--card-radius);
+  /* 그림 위 배지 · 반원 게이지 바탕 */
+  --badge: oklch(0.5 0.13 150);
+  --badge-foreground: oklch(1 0 0);
+  --gauge-track: var(--default);
+}
+
+/* 다크 (backlog 38 · D55-③) — 바탕 계열은 Material 3 다크 톤(CIELAB L*: 바탕 6 · 카드 · 띄운 칸 · 입력 칸 12 · 회색 칸 17 · 칩 · 경계 22 · 글자 90)에
+   브랜드 색상(라이트 강조색의 OKLCH 색상)을 아주 조금(OKLCH C 0.012) 섞은 회색 — 순검정 · 순백을 피한다(사용자 판정 2026-10-20 · 다크 시안 2).
+   프리셋 다크 블록도 같은 톤 · 같은 채도로 그 프리셋의 색상만 바꾼다(app/presets.css).
+   강조색은 밝게 하고 그 위 글자를 어둡게 한다 — 흰 글자 4.5:1(강조가 어두워야)과 강조색 글자 4.5:1(강조가 밝아야)이 다크 바탕에서 함께 설 수 없다.
+   값 옆 수치는 그 바탕 위 대비(WCAG 상대 휘도) — 토큰 검사(pnpm check:tokens)가 두 모드에서 다시 잰다 */
+:root[data-theme="dark"] {
+  --background: #101319; /* M3 다크 톤 6 · 브랜드 색상(262) 회색 OKLCH C 0.012 */
+  --surface: #1c2025; /* 카드 — 톤 12 */
+  --overlay: #1c2025; /* 띄운 칸(팝오버 · 창) — 톤 12 */
+  --field-background: #1c2025; /* 입력 칸 — 톤 12 */
+  --separator: #23262c; /* 톤 15 */
+  --surface-secondary: #272a30; /* 회색 칸 — 톤 17 */
+  --surface-tertiary: #2d3137; /* 톤 20 */
+  --default: #31353b; /* 회색 칩 — 톤 22 */
+  --border: #31353b; /* 톤 22 */
+  --gauge-track: #31353b; /* 톤 22 */
+  --segment: #43474d; /* 톤 30 */
+  --foreground: #e0e3e7; /* 톤 90 — 바탕 14.4:1 · 카드 12.7:1 · 회색 칸 11.2:1 */
+  --default-foreground: #e0e3e7; /* 회색 칩 9.6:1 */
+  --muted: #a8abb1; /* 톤 70 — 바탕 8.1:1 · 카드 7.1:1 · 회색 칸 6.2:1 · 회색 칩 5.4:1 */
+  --field-border: #73777e; /* 바탕 4.1:1 · 카드 3.6:1 (3:1 이상 — 1.4.11) */
+  --accent: #7aa5ff; /* 강조색 글자 — 바탕 7.7:1 · 카드 6.7:1 · 회색 칸 5.9:1 */
+  --accent-foreground: #060607; /* 강조 단추 글자 8.4:1 */
+  --accent-hover: color-mix(
+    in oklab,
+    var(--accent) 90%,
+    var(--accent-foreground) 10%
+  ); /* HeroUI 그대로 — 다크는 위 글자가 어두워 섞으면 어두워진다 */
+  --focus: #7aa5ff; /* = 강조 · 바탕 7.7:1 */
+  --link: #93b6ff; /* 바탕 9.2:1 · 카드 8.1:1 · 옅은 칸 8.1:1 */
+  --danger: #ff7b72; /* 위험색도 글자로 쓴다(입력 오류 문구) — 바탕 7.4:1 · 카드 6.5:1 */
+  --danger-foreground: #060607; /* 위험 단추 글자 8.0:1 */
+  --accent-soft-foreground: #a9c3ff; /* 옅은 강조 칸(강조 12% · 카드 위) 7.6:1 */
+  --success-soft-foreground: #6fd59a; /* 옅은 성공 칸(HeroUI 다크 성공 12% · 카드 위) 7.4:1 */
+  --warning-soft-foreground: #f2c46b; /* 옅은 주의 칸(12% · 카드 위) 7.8:1 */
+  --danger-soft-foreground: #ff9a92; /* 옅은 위험 칸(위험 15% · 카드 위) 6.3:1 */
+  /* 채움 단추 — 짙은 강조 칸(강조 색상 L* 30) + 밝은 강조 글자(L* 90) · 번짐 없음 */
+  --action: #214488;
+  --action-foreground: #d4e3fe; /* 칸 7.2:1 · 올렸을 때 6.0:1 */
+  --action-hover: #2d5095; /* L* 35 */
+  --accent-glow: none; /* 다크에서는 번짐을 끈다 — 밝힌 강조색이 번져 빛나 보인다 */
+
+  /* 자리표시 — 라이트 색에 흰색 6%를 섞어 다크 바탕에 덜 묻히게.
+     표지의 보조 글자는 흰색 85%(opacity-85)라 그 값으로도 잰다 — 수치는 흰 글자 / 85% 글자 */
+  --placeholder-1: #3b5362; /* 8.1 / 6.4:1 */
+  --placeholder-2: #744a33; /* 7.6 / 6.0:1 */
+  --placeholder-3: #496449; /* 6.6 / 5.3:1 */
+  --placeholder-4: #564b7a; /* 7.8 / 6.2:1 */
+  --placeholder-5: #823b46; /* 7.9 / 6.2:1 */
+  --placeholder-6: #3a5577; /* 7.6 / 6.1:1 */
+  --placeholder-fg: #ffffff;
+  --photo-a: #2b3138; /* 라이트와 같음(이미 짙다 — 위에 흰 글자) */
+  --photo-b: #56606b;
+
+  /* 짙은 첫 화면 칸 — 다크 바탕과 갈리게 조금 밝힌 남색 */
+  --hero: #1b2433; /* 흰 글자 15.6:1 · 보조 8.2:1 */
+  --hero-deep: #121a26;
+  --hero-foreground: #ffffff;
+  --hero-muted: #b4bccb;
+  --hero-tag: #2c3a52;
+  --hero-tag-foreground: #d6e0f5; /* 딱지 8.6:1 */
+  --badge: #2f7a4b; /* 흰 글자 5.2:1 */
+  --badge-foreground: #ffffff;
+}
+
+@theme {
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  /* 제목 글꼴 슬롯(backlog 26 · B13) — 기본은 본문과 같은 Pretendard. 쓰는 법: className="font-heading"
+     세리프는 변수로만: font-serif · 프리셋이 --font-heading: var(--font-serif)로 바꾼다(웹 글꼴은 싣지 않는다 — app/layout.tsx) */
+  --font-heading: var(--font-sans);
+  --font-serif: "Noto Serif KR", "AppleMyungjo", serif;
+}
+
+/* 레이아웃 변수는 @theme 밖(:root)에 둔다 — @theme의 --container-* 같은 이름은 Tailwind 크기 이름이 되어
+   w-max · max-w-max를 덮는다(HeroUI 탭 목록이 좁은 화면에서 넘침 — backlog 5 · B43). 토큰 검사가 막는다
+   --page-max 75rem(1280에서 본문 1200px) — 참고 구현 8곳이 같은 값(backlog 9 · B22). 바꾼 이유는 어디에도 없다 — 프리셋이 덮는다 */
+:root {
+  --page-max: 75rem;
+}
+
+@layer base {
+  html {
+    word-break: keep-all;
+    /* 끊을 곳 없는 긴 값(이메일 · 주소 · 상호 · 띄어쓰기 없는 글)은 칸 끝에서 끊는다 — keep-all만이면 한 덩어리로 칸을 밀어 폭 360에서 넘쳤다(W7 B11 · D04).
+       anywhere는 최소 폭 계산에도 들어가 그리드 1fr · 플렉스 칸이 긴 값에 밀려 늘지 않는다(break-word는 최소 폭을 바꾸지 않는다) */
+    overflow-wrap: anywhere;
+    /* 고정 머리글 밑으로 Tab 초점 · 앵커가 숨지 않게(WCAG 2.2 SC 2.4.11 — backlog 36) — --header-h는 머리글이 스스로 잰 높이
+       (components/site/sticky-header.tsx). 그리기 전(하이드레이션 전)에는 가장 두꺼운 머리글(80px)로 */
+    scroll-padding-top: calc(var(--header-h, 5rem) + 0.75rem);
+    /* 아래에 떠 있는 것 밑으로 Tab 초점이 숨지 않게(SC 2.4.11) — 목록 담기 막대(--float-h · components/product/cart-picker.tsx — W7 B17) ·
+       맨 위로 단추(--btt-reach — 단추 위 끝까지 · 막대 위로 올라가 있으면 막대 높이 포함 · components/site/back-to-top.tsx — W7 B18 · D09) 가운데 높은 쪽.
+       단추가 아직 없을 때도 단추 자리(4.5rem = 16 + 44 + 여유)를 비운다 — 초점을 따라 내려간 스크롤이 단추를 불러내 방금 초점 받은 요소를 덮었다(웹킷 실측 2026-11-07) */
+    scroll-padding-bottom: calc(
+      max(var(--float-h, 0px), var(--btt-reach, 4.5rem)) + 0.75rem
+    );
+  }
+  /* 초점이 고정 머리글 안에 있으면 위 여백을 0으로(6차 고침 15 — 2026-11-14 실측). 머리글 안 입력칸은 늘 화면 위에 보이는데
+     위 여백(머리글 높이 + 12px)이 그 칸을 「가려졌다」고 보고 끌어올렸다: 크롬 — 마우스로 누른 뒤 글자마다 −85px · Tab 초점에 1060 → 184,
+     웹킷 — Tab 초점에 −86px(파이어폭스는 그대로). 머리글 자손에 음수 scroll-margin-top은 크롬 마우스 · 웹킷 Tab을 못 막아(같은 날 실측) 이 꼴로.
+     머리글 밖 초점은 그대로 여백을 받는다(SC 2.4.11 — check:layout Tab 초점 검사) */
+  html:has([data-slot="site-header"] :focus) {
+    scroll-padding-top: 0;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+}
+
+/* HeroUI 부품 보정 — HeroUI 부품 CSS와 같은 층(@layer components)에, HeroUI 뒤에 둔다(6차 ④ 2 — 2026-11-14 · 어드민 app/globals.css 꼴).
+   같은 층 · 같은 선택자 세기라 나중에 온 이쪽이 HeroUI 기본을 이기고, 부품에 준 className(@layer utilities)은 이쪽을 이긴다.
+   전에는 층 밖이라 모든 층을 이겨 className 덮기(`rounded-full` · `[--button-bg:…]`)가 먹지 않을 수 있었다(W8 컴포넌트 교차 점검 0절) */
+@layer components {
+  /* ④ 토글 고른 칸 — HeroUI 기본은 고른 칸을 강조색 15%로 칠해 안 고른 칸과 거의 같다(WCAG 1.4.11) → 강조색으로 채운다 */
+  .toggle-button {
+    --toggle-button-bg-selected: var(--accent);
+    --toggle-button-bg-selected-hover: var(--accent-hover);
+    --toggle-button-bg-selected-pressed: var(--accent-hover);
+    --toggle-button-fg-selected: var(--accent-foreground);
+  }
+
+  /* 채움 단추 — 칸 · 글자를 토큰 --action*으로(위 라이트 블록 · 다크 블록). 다크는 강조색 글자(밝힘)와 채움 단추(짙은 칸 + 밝은 글자)를 가른다
+     — 밝힌 강조색을 넓게 칠한 단추가 다크 바탕에서 눈부시다(사용자 판정 2026-10-20 · 단추 시안 3 · Material 3 다크 primary container 톤 30 / 글자 90) */
+  .button--primary {
+    --button-bg: var(--action);
+    --button-bg-hover: var(--action-hover);
+    --button-bg-pressed: var(--action-hover);
+    --button-fg: var(--action-foreground);
+  }
+
+  /* 단추 모서리 = --radius(6차 ④ 1 — 어드민 규칙 · 웹 시안 「단추 6px」 app/presets.css:13). HeroUI 기본 rounded-3xl은 --radius × 3 = 18px 알약이었다.
+     className의 rounded-*(맨 위로 단추 rounded-full 등)는 utilities 층이라 이것을 이긴다 */
+  .button {
+    border-radius: var(--radius);
+  }
+
+  /* ⑦ 라디오는 늘 원 — HeroUI는 라디오 모서리를 --radius에 묶어(rounded-lg) 작은 --radius 테마에서 체크 상자처럼 네모가 된다 */
+  .radio__control,
+  .radio__indicator:empty::before {
+    border-radius: 9999px;
+  }
+
+  /* ⑧ 카드 모서리 토큰 · 테두리(7차 #9 — HeroUI 카드는 바탕 --surface에 테두리 없음 · 그림자 4%라 라이트(바탕 · 둘레 모두 #fff)에서 1:1로 안 보였다.
+     다른 카드 · 표 틀과 같은 --border 1px — 라이트 #dcdcdc(흰 바탕 1.37:1) · 다크 #32362f(둘레 1.50:1). 쓰는 곳: DetailSection(계정 정보) · ItemCard(지금 쓰는 화면 없음) */
+  .card {
+    border-radius: var(--card-radius);
+    border: 1px solid var(--border);
+  }
+
+  /* 상태 표시(칩)는 한 줄 — 좁은 칸(768 표의 상태 열)에서 「결제 대기」가 두 줄로 꺾여 칩이 뚱뚱해졌다(W2 판정 2회차 4번 · 높이 20 → 40px 실측) */
+  .chip {
+    white-space: nowrap;
+  }
+
+  /* 필수 칸 이름표의 빨간 *(HeroUI label--required · 필수 Select · RadioGroup 안 이름표 — ::after)는 보이기만 한다 — 대체 글을 비워 접근 이름에서 뺀다
+     (6차 ④ 어드민 발견 실측 — 크롬 접근 이름 「받는 분*」 · 「은행 선택 은행*」 · 「결제 수단*」). 화면 읽기는 칸의 required · aria-required로 「필수」.
+     첫 줄은 대체 글 문법을 모르는 브라우저용. 선택자는 HeroUI label.css와 같게 :is()로(빌드된 HeroUI 규칙이 :is() — 세기가 목록에서 가장 센 것이라 같은 세기로 · 뒤에 와서 이긴다) */
+  :is(
+    .label--required,
+    [data-required="true"]:not([role="group"]):not([role="radiogroup"]):not(
+        [role="checkboxgroup"]
+      )
+      > .label,
+    [data-required="true"]:not([data-slot="radio"]):not([data-slot="checkbox"])
+      > .label
+  )::after {
+    content: "*";
+    content: "*" / "";
+  }
+
+  /* 읽기 전용 칸(우편번호 · 주소 — 우편번호 찾기로만 채움 · postcode-button.tsx)은 회색 바탕 — 손으로 적을 수 없는 칸임이 보이게
+     (6차 ④ 웹 물음 기본값 · 2026-11-14). 바탕 --surface-secondary(라이트 #f4f4f4 · 다크 #282b24) — 칸 경계는 둘레 카드 바탕과 3:1 이상 그대로(WCAG 1.4.11 · 실측) · 글은 4.5 이상.
+     올렸을 때 · 초점에도 회색(HeroUI가 바탕을 --color-field-hover · --field-focus로 바꾼다) */
+  .input[readonly],
+  .textarea[readonly] {
+    background-color: var(--surface-secondary);
+  }
+  .input[readonly]:hover:not(:focus):not(:focus-visible),
+  .input[readonly]:focus,
+  .textarea[readonly]:hover:not(:focus):not(:focus-visible),
+  .textarea[readonly]:focus {
+    background-color: var(--surface-secondary);
+  }
+
+  /* 수량 칸(HeroUI NumberField) — 입력 칸의 위아래 여백(py-2) + 글자 줄(24px) = 40px가 칸 높이(36px)를 넘어 숫자 · −+ 단추가 위에 붙고 아래가 잘렸다
+     (실측: 칸 36 · 입력 · 단추 40 → 가운데가 3px 아래 — W2 3회차 지적). 줄 높이를 칸 안쪽 높이에 맞추고 입력 칸 여백을 뺀다 */
+  .number-field__group {
+    grid-template-rows: 100%;
+  }
+  .number-field__input {
+    height: 100%;
+    padding-block: 0;
+  }
+}
+
+/* ⑨ 고정폭 글꼴로 한글 문장을 쓸 때 — 고정폭의 빈칸(0.6em)이 한글 사이에서 벌어져 보인다. 그런 요소에 붙인다 */
+.mono-hangul {
+  word-spacing: -0.32em;
+}
+
+/* 고정 머리글이 얇아질 때(backlog 36 · components/site/sticky-header.tsx) — 좁은 화면은 양옆 여백도 16 → 8px.
+   틀이 화면을 꽉 채우는 폭에서만 줄고, 바깥 여백이 있는 넓은 화면은 그대로(8px + 바깥 여백 · 16px 상한 — 폭 사이에서 끊기지 않는다).
+   높이가 위아래로 줄 때 양옆도 함께 — 사용자 판정 2026-10-20(머리글 시안 3 · try/header-drafts). 레이아웃 게이트 8-①이 360 · 1280에서 잰다 */
+/* 내릴 때 양옆 여백 · 높이가 부드럽게(W2 판정 2회차 — 여백이 뚝 줄어 어색했다) · 움직임 줄이기면 전환 없이 */
+[data-slot="site-header"] > [data-slot="container"] {
+  transition-property: height, padding-inline;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="site-header"] > [data-slot="container"] {
+    transition: none;
+  }
+}
+[data-slot="site-header"][data-scrolled] > [data-slot="container"] {
+  padding-inline: clamp(
+    0.5rem,
+    calc(0.5rem + (100vw - var(--page-max)) / 2),
+    1rem
+  );
+}
+
+/* 맨 위로 떠 있는 단추(backlog 37 · components/site/back-to-top.tsx) — 서랍 · 확인 창 · 팝오버가 열린 동안은 감춘다.
+   단추는 덮개 아래(z-30)라 눌리지는 않지만, 열린 창과 상자가 겹쳐 보이지 않게 한다. 알림(토스트)도 role=alertdialog라 뺀다 — 알림은 단추가 비킨다 */
+html:has([role="dialog"], [role="alertdialog"]:not(.toast-region *))
+  [data-slot="back-to-top"] {
+  display: none;
+}
+
+/* 모드 아이콘(backlog 38 · components/site/theme-toggle.tsx) — 해 · 달을 둘 다 그리고 지금 모드로 하나만 보인다(하이드레이션 전 첫 그림부터).
+   라이트면 달(어둡게 바꾸기), 다크면 해(밝게 바꾸기) */
+:root[data-theme="dark"] .theme-icon-to-dark,
+:root:not([data-theme="dark"]) .theme-icon-to-light {
+  display: none;
+}
+
+/* 인쇄용 보기(A34 — 견적서 · 주문 상세는 브라우저 인쇄로 낸다) — 사이트 틀(검토 막대 · 머리글 · 바닥글 · 맨 위로)과
+   화면에서만 쓰는 것([data-print-hide] — 단추 · 이동 경로)을 빼고 본문만 */
+@media print {
+  [data-slot="review-bar"],
+  body header,
+  body footer,
+  [data-slot="back-to-top"],
+  [data-print-hide] {
+    display: none !important;
+  }
+  /* 글 링크(TextLink)는 인쇄에서 글로 — 링크 색 · 밑줄 · 굵기를 둘레 글에 맞춘다(7차 #3 — 견적서 · 주문 상세 품목 이름) */
+  [data-slot="text-link"] {
+    color: inherit !important;
+    text-decoration: none !important;
+    font-weight: inherit !important;
+  }
+}
+
+/* 화면을 옮기는 동안 맨 위 막대(components/site/nav-progress.tsx — W7 B13 · D05) — 왼쪽에서 오른쪽으로 흐른다. 움직임 줄이기면 멈춘 막대 */
+@keyframes nav-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+.nav-progress-bar {
+  animation: nav-progress 1.1s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress-bar {
+    animation: none;
+    width: 100%;
+    opacity: 0.6;
+  }
+}
+
+/* 알림 남은 시간 막대(components/kit/toaster.tsx — 2차 검토 8 · 결정 ②) — 알림 위쪽 · 오른쪽 끝에서 줄어듦 · 애니메이션이 끝나면 알림이 닫힌다.
+   멈춤: 마우스가 알림 위(hover 되는 기기만 — 터치의 남는 :hover 제외) · 초점이 알림 안 · 창이 숨음. 움직임 줄이기면 막대는 그대로 · 시간만 흐른다(애니메이션을 끄면 닫히지 않는다)
+   6차 검토 2(2026-11-13 — 「border radius 있어서 로딩바가 붕 떠. 맞춰서 줄여줘」): 알림 둥글기를 HeroUI 18px(min(32px, --radius-3xl))에서 카드와 같은 --card-radius(d-b3 8px)로 줄이고,
+   막대는 알림 모양으로 자르는 틀(.toast-timer-track — 알림 크기 · 같은 둥글기 · overflow hidden) 안에 둔다. 전에는 3px 막대에 둥글기를 물려받아(inherit 18px → 높이에 눌려 약 3px)
+   막대 양끝이 알림의 둥근 모서리 밖으로 삐져나와 떠 보였다. 알림 자체에 overflow hidden을 주지 않는 까닭: 펼친 알림 사이 틈을 덮는 ::after(HeroUI — hover가 끊기지 않게)가 잘린다 */
+.toast {
+  border-radius: var(--card-radius);
+}
+.toast-timer-track {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.toast-timer {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left center;
+  pointer-events: none;
+  animation: toast-timer var(--toast-ms, 4000ms) linear forwards;
+}
+@keyframes toast-timer {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes toast-timer-still {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (hover: hover) {
+  .toast:hover .toast-timer {
+    animation-play-state: paused;
+  }
+}
+.toast:focus-within .toast-timer,
+html[data-page-hidden] .toast-timer {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast-timer {
+    animation-name: toast-timer-still;
+  }
+}
+/* 닫기 「×」는 늘 보인다 · 배경 · 테두리 없이 모양만(HeroUI는 맨 앞 알림 hover 때만) — 접힌 뒤쪽 알림 · 닫히는 알림은 그대로 숨김 */
+.toast[data-frontmost="true"] .toast__close-button,
+.toast[data-expanded="true"] .toast__close-button {
+  opacity: 1;
+  pointer-events: auto;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.toast[data-exiting="true"] .toast__close-button {
+  opacity: 0;
+  pointer-events: none;
+}
+/* 3차 검토 4(2026-11-09): 「×」를 모서리에서 떼어 알림 안쪽 여백(0.5rem)에 · hover · 키보드 초점에 옅은 원형 배경 · 알림 안 링크는 hover · 키보드 초점에 밑줄 */
+.toast .toast__close-button {
+  top: 0.5rem;
+  inset-inline-end: 0.5rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+}
+.toast[data-frontmost="true"] .toast__close-button:hover,
+.toast[data-expanded="true"] .toast__close-button:hover,
+.toast .toast__close-button:focus-visible {
+  background: color-mix(in oklab, currentColor 12%, transparent);
+}
+.toast .toast__close-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.toast a {
+  text-decoration-line: none;
+}
+.toast a:hover,
+.toast a:focus-visible {
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+}
+
+/* 처리 중 버튼 안 진행 표시(계약 1.10.0 판단 다 · 2026-11-10 — 어드민 components/kit/busy-mark.tsx와 같은 꼴: HeroUI Spinner sm 16px · 글자색 · 빠르게 돎).
+   HeroUI Button isPending은 흐려짐 · 누를 수 없음뿐이라 누른 뒤 도는지 알 수 없었다. 버튼마다 부품을 넣는 대신 여기 한 곳에서 data-pending에 건다
+   (isPending을 쓰는 버튼 36곳 — 새 버튼도 따로 할 일 없음). 이미 Spinner를 넣은 버튼(명령 패널 · 되돌릴 수 없는 명령 — 처리 중 글과 함께)은 겹치지 않게 뺀다.
+   접근 이름: 가상 요소의 대체 글 「처리하는 중」이 버튼 이름 앞에 붙는다(CSS content 대체 글 — 못 읽는 브라우저는 앞 줄 content: ""로 표시만).
+   움직임 줄이기면 돌지 않는다(표시는 남는다 — 어드민 Spinner의 motion-reduce:animate-none과 같다). 시험: scripts/flow/w8-110-busy.mjs */
+.button[data-pending]:not(:has(.spinner, [data-busy-mark]))::before {
+  content: "";
+  content: "" / "처리하는 중";
+  display: inline-block;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 9999px;
+  animation: busy-spin 0.6s linear infinite;
+}
+@keyframes busy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button[data-pending]:not(:has(.spinner, [data-busy-mark]))::before {
+    animation: none;
+  }
+}

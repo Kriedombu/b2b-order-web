@@ -1,0 +1,112 @@
+/* 프리셋 테마 블록 (backlog 30 · B39 · backlog 31 · B38) — 대장 lib/presets/registry.json의 id마다 하나
+   쓰는 법: :root:has([data-preset="<id>"]) { --토큰: 값; } — PresetShell의 감싸개(data-preset)가 문서에 있으면 <html>에 걸려
+   서랍 · 팝오버 · 확인 창(문서 끝 포털)까지 같은 값을 받는다. 블록 밖 기본값은 app/globals.css의 :root(= 기본 프리셋 base)
+   값을 바꾸면 토큰 검사(pnpm check:tokens)가 프리셋마다 · 모드마다 대비를 잰다. 쓰지 않는 프리셋 블록은 지워도 된다
+   다크(backlog 38 · D55-③): 프리셋마다 :root[data-theme="dark"]:has([data-preset="<id>"]) 블록 — 라이트 블록이 정한 색을 모두 다시 정한다
+   (라이트 블록은 모드를 가리지 않고 걸린다. 빠진 색은 라이트 값이 다크에 남는다 — 토큰 검사가 막는다). 모서리 · 글꼴은 라이트 블록 그대로.
+   바탕 · 카드 · 회색 칸 · 경계는 Material 3 다크 톤 + 그 프리셋의 브랜드 색상 회색(OKLCH C 0.012 — app/globals.css 다크 블록 머리), 강조는 프리셋 색을 밝혀 어두운 글자를 얹는다
+   (흰 글자 4.5:1과 강조색 글자 4.5:1이 다크 바탕에서 함께 설 수 없다). 값 옆 수치는 그 바탕 위 대비
+   자리표시는 라이트 색 + 흰색 6%(표지 보조 글자 = 흰색 85%가 5.0:1 이상 남는 만큼 — 아니면 라이트 그대로) · 수치는 흰 글자 / 85% 글자
+   글꼴은 Pretendard 하나(--font-heading 기본값) — 표시용 글꼴은 넣지 않는다(사용자 판정) · 이 레포는 D-B3 하나만 남겼다(d-l1 · d-l3 · w-l3 지움 — W1 단위 1) */
+
+/* D-B3 — Garden & Industrial Equipment eCommerce Website(Dribbble 27808692) · 근거: 이 레포 시안 D3 · 사용자 판정 2026-10-23
+   생성: 시안 토큰 도구(샷 색 → 라이트 · 다크 · AA 보정) · 흰 바탕 · 진녹색 메뉴 띠 · 연두 단추 · 회색 칸 · 모서리 중간(단추 6px · 칸 8px — 샷 눈대중)
+   샷 색: background #ffffff · surface #ffffff · panel #f4f4f4 · gray #f4f4f4 · separator #ececec · border #dcdcdc · accent #76a612 · ink #213a36
+   대비가 모자란 샷 색(원래 → 바꾼 값): 강조 #76a612(흰 글자 2.9:1) → #5d811e · 입력칸 경계 #dcdcdc(1.4:1) → #949493
+   글자 #1a1f1e · 보조 #5b6461는 샷의 글자를 재지 못해(가는 글자 — 번짐) AA 안에서 고른 값(추정) */
+
+:root:has([data-preset="d-b3"]) {
+  --background: #ffffff;
+  --foreground: #1a1f1e; /* 바탕 16.7:1 */
+  --surface: #ffffff;
+  --surface-secondary: #f4f4f4;
+  --muted: #5b6461; /* 바탕 6.1:1 */
+  --default: #f4f4f4;
+  --default-foreground: #1a1f1e;
+  --border: #dcdcdc;
+  --separator: #ececec;
+  --accent: #5d811e; /* 바탕 4.5:1 */
+  --accent-foreground: #ffffff; /* 강조 위 4.5:1 */
+  --focus: #5d811e;
+  --link: #577a15; /* 바탕 5:1 */
+  --accent-soft-foreground: #55673d;
+  --success-soft-foreground: #1d7744;
+  --warning-soft-foreground: #7a5212;
+  --danger-soft-foreground: #a3201b;
+  --field-border: #949493; /* 바탕 3:1 */
+  --radius: 0.375rem;
+  --field-radius: 0.375rem;
+  --card-radius: 0.5rem;
+  --surface-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  /* 첫 화면 칸 · 메뉴 띠 = 채움 단추 색(라이트 --action = --accent · 2026-11-16 포인트 색을 단추 색에 맞춤 — 전 진녹색 #213a36)
+     보조 글자도 흰색 — 이 칸에서 흰 글자가 4.5:1 바로 위라 더 옅은 색을 둘 자리가 없다(지금 메뉴는 밑줄로 가른다) */
+  --hero: #5d811e;
+  --hero-deep: #5d811e;
+  --hero-foreground: #ffffff;
+  --hero-muted: #ffffff;
+  --hero-tag: #3b5730;
+  --hero-tag-foreground: #ffffff;
+  --panel: #f4f4f4;
+  --band: #f4f4f4;
+  --badge: #1d7744;
+  --gauge-track: #ececec;
+  --placeholder-1: #222f3f;
+  --placeholder-2: #a3203c;
+  --placeholder-3: #1d5a61;
+  --placeholder-4: #5a3a6c;
+  --placeholder-5: #6b4426;
+  --placeholder-6: #2b5a3e;
+  --placeholder-radius: 0.5rem;
+  --photo-a: #2a2f35;
+  --photo-b: #4a525c;
+}
+
+/* D-B3 다크 — 강조 #5d811e → 밝힌 #86ac4f(어두운 글자) · 채움 단추 L* 30 칸 + L* 90 글자 · 회색은 강조 색상(h 128) C 0.012 */
+
+:root[data-theme="dark"]:has([data-preset="d-b3"]) {
+  --background: #12140f;
+  --overlay: #1e211a;
+  --field-background: #1e211a;
+  --surface-tertiary: #2e312b;
+  --segment: #444841;
+  --foreground: #dfe4db; /* 바탕 14.4:1 */
+  --surface: #1e211a;
+  --surface-secondary: #282b24;
+  --muted: #a9aca5; /* 바탕 8.1:1 */
+  --default: #32362f;
+  --default-foreground: #dfe4db;
+  --border: #32362f;
+  --separator: #242720;
+  --accent: #86ac4f; /* 바탕 7.1:1 */
+  --accent-foreground: #111214; /* 강조 위 7.2:1 */
+  --focus: #86ac4f;
+  --link: #add37c; /* 바탕 10.9:1 */
+  --accent-soft-foreground: #bfdf97;
+  --success-soft-foreground: #6fd59a;
+  --warning-soft-foreground: #f2c46b;
+  --danger-soft-foreground: #ff9a92;
+  --action: #3b4d23;
+  --action-foreground: #d9e7cb; /* 칸 7.1:1 · 올렸을 때 6:1 */
+  --action-hover: #47582e;
+  --field-border: #757971; /* 바탕 4.2:1 */
+  --surface-shadow: 0 0 0 0 transparent inset;
+  /* 첫 화면 칸 · 메뉴 띠 = 다크 채움 단추 색(--action 짙은 칸 + 밝은 글자 — 2026-11-16 사용자) */
+  --hero: #3b4d23;
+  --hero-deep: #3b4d23;
+  --hero-foreground: #d9e7cb;
+  --hero-muted: #c2d2b1;
+  --hero-tag: #4b673d;
+  --hero-tag-foreground: #ffffff;
+  --panel: #21261b;
+  --band: #21261b;
+  --badge: #1d7744;
+  --gauge-track: #32362f;
+  --placeholder-1: #2f3b4b;
+  --placeholder-2: #a92d48;
+  --placeholder-3: #2b646a;
+  --placeholder-4: #644675;
+  --placeholder-5: #744f33;
+  --placeholder-6: #38644a;
+  --photo-a: #1c2026;
+  --photo-b: #353c45;
+}

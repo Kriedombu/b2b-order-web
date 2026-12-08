@@ -1,0 +1,15 @@
+dist/
+node_modules/
+.next/
+.turbo/
+coverage/
+pnpm-lock.yaml
+.pnpm-store/
+# 생성 파일(계약에서 만든 타입)
+lib/api/schema.d.ts
+# 목 데이터 — 생성기(lib/mock/fixtures/build.mjs)의 출력 · 서식은 생성기가 정한다(폴더째 prettier --write가 두 번 바꿨다 — check:fixtures가 잡음)
+lib/mock/fixtures/data.json
+# 백엔드 벌 설치본(scripts/lib/backend.mjs — git 무시)
+.cache/
+# 에이전트 작업 사본(git worktree)
+.claude/

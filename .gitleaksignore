@@ -1,0 +1,3 @@
+# 비밀번호 칸 오류 문구 키 이름(lib/copy/ko.ts의 키 — 값 아님)
+components/account/auth-forms.tsx:generic-api-key:283
+components/account/signup-form.tsx:generic-api-key:249

@@ -1,0 +1,13 @@
+{
+  "note": "판정 표 잠금(scripts/check-lock.mjs) — 손으로 고치지 않는다. 계약 변경 절차에서 pnpm lock:update 뒤 계약 변경 기록과 같은 커밋에",
+  "contractVersion": "1.14.0",
+  "record": "UW-26",
+  "files": {
+    "contract/openapi.yaml": "18d48de8f0d4b9b9fcefd557def642043f011a7c9558e61bb7538a8494708d16",
+    "scripts/check-flow.mjs": "4ec1df03abc663044b1665a7ef9a962651752d9b426f60f78288fd36816022cf",
+    "scripts/lib/flow-commerce.mjs": "b930f178cc5e101125d0663c29a03ff612402ac3efe66f9749a6a11ed33e4680",
+    "scripts/lib/flow-account.mjs": "edb4055e33f78fbe23141319ef3038737388c227e9cf4b94ec8c168fc6b505f1",
+    "scripts/lib/flow-quotes.mjs": "7ee2f6f9dde8cc15f5f86a0f3ebf3ad3ede4064005abe315bc1b77e572b9a60c",
+    "scripts/lib/contract-check.mjs": "09ba28f65c27a66eef7e4fc720f991596ef986cc00445020e16380d7ace68267"
+  }
+}

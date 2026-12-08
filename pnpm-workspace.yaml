@@ -1,0 +1,14 @@
+packages: []
+
+allowBuilds:
+  sharp: true
+  unrs-resolver: true
+  msw: false
+
+# 의존성 고정 — @sentry/nextjs 11.6.0 → @sentry/bundler-plugins → glob 14 → minimatch 11(pnpm audit --prod 빨강: glob GHSA-qxr8-q827-836c · GHSA-c6wh-w8c3-cv3g(고친 판 14.0.6 이상) ·
+# minimatch GHSA-cf2h-pxjq-68xw · GHSA-c859-jr93-m5j4 · GHSA-hqmv-qgp3-jx75(고친 판 11.0.8 이상) — 2026-12-09).
+# glob 14.0.7은 minimatch ^11.0.5를 받아 낡은 판이 남을 수 있어 glob 아래 minimatch도 고친 판으로 고정한다(둘 다 공개 뒤 일주일 넘은 판).
+# @sentry/nextjs를 고친 판을 끌어오는 판으로 올리면 이 줄들을 지운다. 이미지 빌드에도 들어간다(Dockerfile · .dockerignore에 이 파일이 이미 있다)
+overrides:
+  glob: 14.0.7
+  "glob>minimatch": 11.0.10

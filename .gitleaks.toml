@@ -1,0 +1,9 @@
+# gitleaks 설정 — 기본 규칙을 그대로 쓰고, 확인한 거짓 양성만 좁게 허용한다
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "판정 표 잠금 — 파일 경로 : sha256 해시(비밀 아님)"
+paths = ['''^contract/lock\.json$''']
+
+# 비밀번호 칸 오류 문구 키 이름(값 아님) 두 건은 .gitleaksignore에 지문으로 뺀다

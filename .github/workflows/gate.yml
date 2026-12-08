@@ -1,0 +1,39 @@
+# CI — push · PR · 매주 월요일 09:00(한국 시간).
+# 브라우저 없이 도는 검사 + 응답 머리글(크롬 헤드리스 셸 하나만 설치): gate:fast · 잔재 · 화면 용어 · 운영 의존성 감사 · 계약 ↔ 생성 타입 · 판정 표 잠금 · 목 데이터 · 일반 빌드 · 응답 머리글.
+# 브라우저 게이트(레이아웃 · 접근성 · 흐름 · 캡처 · 토큰 · 검토 모드 꺼짐 · 오류 추적)는 로컬 `pnpm gate`에서 — 브라우저 설치로 분량이 크다.
+name: gate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 0 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      # pnpm 판은 package.json packageManager(pnpm@11.24.0 — Vercel이 같은 판을 쓰게)에서 — version을 같이 적으면 action이 겹침으로 멈춘다
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.18.0"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm gate:fast
+      - run: pnpm check:residue
+      - run: pnpm check:terms
+      - run: pnpm check:audit
+      - run: pnpm check:contract
+      - run: pnpm check:lock
+      - run: pnpm check:routes
+      - run: pnpm check:fixtures
+      - run: pnpm build
+      # check:headers는 Playwright 크롬으로 문서 응답을 연다 — 러너에 브라우저가 없어 실패했다(6차 #2 · 2026-11-15)
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm check:headers

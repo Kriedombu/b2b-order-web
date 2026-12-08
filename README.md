@@ -1,0 +1,124 @@
+# b2b-order-web
+
+가상 회사 **대런패키징**(Darren Packaging · 가상 회사)의 B2B 주문 · 견적 사용자 웹 — 거래처가 상품을 찾고, 장바구니로 주문하거나 견적함으로 견적을 요청하고, 받은 견적서를 주문으로 바꾸고, 주문 · 결제 · 배송 · 문의를 확인하는 화면이다. 데이터는 API 계약(OpenAPI)에서 생성한 타입으로만 다루고, 백엔드 없이도 같은 계약을 따르는 목 API로 모든 화면이 돈다.
+
+## 1. 무엇
+
+세 레포가 API 계약 파일 하나를 경계로 나뉜다. 모노레포로 묶지 않는다.
+
+| 레포 | 역할 |
+| --- | --- |
+| `b2b-order-web`(이 레포) | 사용자 웹 — 거래처 화면(상품 · 장바구니 · 견적함 · 주문서 · 마이페이지 · 고객센터) |
+| `b2b-order-admin` | 어드민 웹 — 담당자 화면(거래처 승인 · 상품 · 가격 · 견적 · 주문 · 결제 처리) |
+| `b2b-order-backend` | 백엔드 — API 구현 · DB · **계약 원본**(`contract/openapi.yaml`) |
+
+이 레포의 `contract/openapi.yaml`은 백엔드 원본과 바이트까지 같은 사본이다. 계약이 바뀐 기록은 [CHANGELOG.md](CHANGELOG.md)에 있다.
+
+## 2. 스택
+
+| 층 | 선택 |
+| --- | --- |
+| 프레임워크 | Next.js 16(App Router · 정확한 판 고정) · React 19.2 · TypeScript |
+| UI | HeroUI v3(`@heroui/react` · `@heroui/styles` — Provider 없음) + react-aria · Tailwind CSS v4 |
+| 글꼴 | Pretendard 동적 서브셋 |
+| 계약 | OpenAPI 3.1 · `openapi-typescript` → `lib/api/schema.d.ts` |
+| 린트 · 서식 | ESLint 9 + `eslint-config-next` · Prettier |
+| 브라우저 검사 | Playwright(크롬 · 파이어폭스 · 웹킷) · axe-core |
+| 오류 추적 | Sentry(DSN이 있고 검토 모드가 아닐 때만) |
+| 런타임 | Node 24 · pnpm 11.24.0 |
+
+설계 원칙:
+
+- 데이터는 계약에서 생성한 API 클라이언트로만 가져온다 — 서버 화면은 `lib/api/server.ts`, 브라우저 명령은 `lib/api/client.ts`(POST + `Idempotency-Key` · 실패는 problem+json).
+- Server Actions · Next 데이터 캐시를 쓰지 않는다.
+- 응답 머리글은 `next.config.ts` 한 곳, CSP 값은 `lib/csp.ts` 한 곳 — 문서 응답은 `proxy.ts`가 요청마다 nonce를 넣는다.
+
+## 3. 구조
+
+| 경로 | 내용 |
+| --- | --- |
+| `app/(site)/` | 사이트 화면 — 홈 · 상품(`products`) · 장바구니(`cart`) · 견적함(`quote-basket`) · 주문서(`checkout`) · 주문(`orders`) · 마이페이지(`my`) · 로그인 · 가입 · 비밀번호 재설정 · 공지 · FAQ · 고객센터 · 약관 · 개인정보 처리방침 |
+| `app/checkout/pay/[id]/` | 카드 결제 창(사이트 셸 없이) — 일반 빌드는 토스페이먼츠 결제창, 검토 모드는 목 결제 창 |
+| `app/api/` | 목 API(Route Handler) — 계약대로 응답하고 실패는 problem+json. 시험 약속(`x-test-only` — `/api/review/*`)은 검토 모드에서만 열리고 일반 빌드에서는 404 |
+| `components/` | 화면별 부품(`home` · `product(s)` · `cart` · `checkout` · `quotes` · `orders` · `my` · `account` · `support` · `legal`) · 공통 부품(`kit` · `screen` · `command`) · 셸(`site` · `presets`) · 검토 막대(`review`) |
+| `lib/api/` | 생성 타입(`schema.d.ts`) · 서버 조회 · 브라우저 명령 · 세션 · 거절 문구(모든 코드 — `messages.ts`) · 백엔드 모드 스위치(`backend.ts`) |
+| `lib/mock/` | 목 상태 · 시계 · 상품 · 장바구니 · 주문 · 결제 · 견적 · 계정 · 고객 지원 · 시험 약속 · 목 데이터(`fixtures/build.mjs` → `data.json`) · 백엔드 모드에서 목 호출을 막는 guard(`guard.ts`) |
+| `lib/copy/ko.ts` | 화면 글 한 곳 |
+| `lib/presets/` · `app/presets.css` | 프리셋(테마 토큰 + 머리글 · 바닥글 변형) 대장 |
+| `lib/` (그 밖) | 사이트 값(`site.ts`) · CSP(`csp.ts` · `nonce.ts`) · 데모 모드(`demo.ts`) · 찾기(`search.ts`) · 테마(`theme.ts`) · Sentry(`sentry.ts`) |
+| `proxy.ts` | 같은 출처 연결 — 백엔드 모드면 `/api` 요청을 공유 비밀 머리글과 함께 백엔드로 넘김 · 문서 응답에 CSP nonce |
+| `contract/` | 계약 사본 `openapi.yaml` · 판정 표 잠금 `lock.json` |
+| `scripts/` | 게이트 · 캡처 · 백엔드 붙이기(`with-backend.mjs` · `lib/backend.mjs`) · 흐름 시험(`flow/*.mjs`) · 판정 표(`check-flow.mjs` · `lib/flow-*.mjs`) |
+| `public/` | 아이콘 · 데모 자산(`demo/`) · 목 상품 사진(`mock-images/`) |
+| `docs/` | 화면 정리 · 레이아웃 근거 · 용어 점검 · 데모 배포 · ADR(`adr/`) |
+| `Dockerfile` | 배포 이미지(일반 빌드 · `standalone` 출력 · 비루트) |
+| `.github/workflows/gate.yml` | CI — push · PR · 매주(브라우저 없는 검사) |
+
+## 4. 실행
+
+```bash
+pnpm install
+pnpm exec playwright install chromium firefox webkit   # 게이트 · 흐름 시험용 브라우저
+pnpm dev                                                # http://localhost:3000 — 검토 모드 켜짐
+```
+
+- **목 API(기본)** — `API_BACKEND_URL`이 비어 있으면 `app/api/**`의 목 Route Handler가 계약대로 답한다. 백엔드 없이 모든 화면이 돈다. 목 계정 비밀번호는 `test1234`.
+- **검토 모드** — 상태 스위치(`?state=`) · 검토 막대(계정 바꾸기 · 목 시계) · 목 리셋 · 시험 로그인이 켜진다. `pnpm dev`와 `pnpm build:review`(= `NEXT_PUBLIC_REVIEW=1 next build`)에서만 켜지고, 일반 `pnpm build`에서는 꺼진다(`pnpm check:review-off`가 확인).
+- **백엔드 붙이기** — `pnpm with-backend [--direct] [--no-review] [--keep-going] <pnpm 스크립트…>`. 백엔드 레포의 정해 둔 커밋을 이 레포 `.cache/backend/`에 풀어 설치 · 마이그레이션 · 시드한 뒤 띄우고, 스크립트마다 시험 약속을 리셋하며 차례로 돌린다. 끝에 목에 닿은 호출이 0건인지 본다.
+  - 백엔드 레포 위치: 기본은 형제 폴더 `../b2b-order-backend` — `BACKEND_REPO`로 바꾼다. 띄울 커밋 `BACKEND_COMMIT` · 풀 폴더 `BACKEND_DIR` · DB `BACKEND_DATABASE_URL`(기본 `127.0.0.1:54331`의 PostgreSQL — Docker로 띄워 둔다) · 포트 `BACKEND_PORT`(기본 18181).
+  - Next 경유(기본)는 `API_BACKEND_URL`로, `--direct`는 판정 표를 백엔드에 바로(`FLOW_BASE`). 공유 비밀 `INTERNAL_SECRET`은 실행마다 무작위로 만든다.
+  - 예: `pnpm with-backend check:flow-line` · 백엔드 벌 게이트 전체는 `pnpm gate:backend`.
+- **데모 빌드** — `NEXT_PUBLIC_DEMO=1 pnpm build`면 데모 띠 · 체험 계정 안내 · noindex · 가상 회사 값이 켜진다. 환경 변수 목록은 [docs/데모-배포.md](docs/데모-배포.md).
+
+## 5. 게이트
+
+판정은 명령의 종료 코드(0 통과)로 한다.
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `pnpm gate:fast` | 타입 검사(`next typegen` 뒤 `tsc`) · 린트(경고도 실패) · 서식 — 커밋 전에 |
+| `pnpm gate` | 전부(목 벌): gate:fast → 잔재 · 화면 용어 · 문구 · 운영 의존성 → 계약 · 잠금 · 계약 사본 · 주소 대조 · 목 데이터 → 검토 빌드 → 레이아웃 · 엔진 셋 좁은 폭 · 접근성 · 판정 표 · 흐름(엔진 셋) · 캡처 · Sentry → 일반 빌드 → 토큰 · 스위치 꺼짐 · 응답 머리글 · 같은 출처 연결 |
+| `pnpm gate:backend` | 백엔드 벌 게이트 — 잠금 · 사본 → 판정 표 백엔드 직접 → 검토 빌드 · Next 경유 검사들 → 일반 빌드 · 검토 모드를 끈 백엔드로 토큰 · 스위치 꺼짐 · 응답 머리글. 백엔드 레포와 Docker DB 필요 |
+| `pnpm check:contract` · `contract:types` | 생성 타입이 계약과 같은지 · 계약에서 타입 다시 만들기 |
+| `pnpm check:lock` · `lock:update` | 판정 표 잠금 — 계약 버전 · 판정 표 파일 해시 · [CHANGELOG.md](CHANGELOG.md)의 마지막 변경 번호가 `contract/lock.json`과 같은지 / 잠금 다시 쓰기(계약 변경 절차에서만) |
+| `pnpm check:contract-copy` | 계약 사본이 백엔드 원본과 바이트까지 같은지(원본 레포가 없는 기계에서는 건너뜀) |
+| `pnpm check:routes` | 주소 대조 — `app/api` Route Handler ↔ 계약 연산 양방향 |
+| `pnpm check:fixtures` · `fixtures:build` | 목 데이터 점검(생성기와 같은지 · 무결성 · 계약 값 · 가격 규칙) · 목 데이터 만들기 |
+| `pnpm check:flow` | API 판정 표(응답 ↔ 계약 대조 · 같은 키 다시 보내기) + 명령 흐름 + 화면 흐름(`scripts/flow/*.mjs`) — 게이트는 `check:flow-table`과 `check:flow-{chromium,firefox,webkit}-{1,2}`로 나눠 돈다 |
+| `pnpm check:layout` · `check:layout-engines` | 레이아웃(320 · 360 · 768 · 1280px) · 파이어폭스 · 웹킷 좁은 폭 가로 넘침 |
+| `pnpm check:a11y` | 접근성(axe WCAG 2.2 AA — 경로 × 폭 × 라이트 · 다크) |
+| `pnpm check:tokens` | 토큰 대비(라이트 · 다크) · 다크 블록이 라이트 색을 모두 다시 정했는지 |
+| `pnpm check:review-off` | 일반 빌드에서 검토 모드 · 시험 약속(`x-test-only`마다 404)이 꺼졌는지 |
+| `pnpm check:headers` · `check:proxy` | 보안 응답 머리글 · HSTS · noindex / 같은 출처 연결이 백엔드 주소를 드러내지 않고 요청 · 응답을 그대로 넘기는지 |
+| `pnpm check:residue` · `check:terms` · `check:copy` | 견본 · 옛 UI 잔재 · 화면 용어(옛 용어 재유입) · 문구(합니다체 · 화면 글은 `lib/copy/ko.ts` 한 곳) |
+| `pnpm check:audit` · `check:server` · `check:sentry` | 운영 의존성 취약점 · 게이트 서버 정리 · 오류 추적 이벤트(개인 정보 미포함) |
+| `pnpm capture` | 상태 캡처(프리셋 × 화면 × 폭 × 상태 × 모드) |
+| `pnpm check:demo` | 데모 빌드 점검(데모 띠 · noindex · 체험 안내) — 게이트 밖 |
+| `pnpm check:toss` · `check:toss-window` · `check:postcode-popup` | 토스 결제창 · 카카오 우편번호 팝업 실제 열림 — 게이트 밖(외부 서비스 · 네트워크) |
+
+게이트는 빈 포트를 스스로 골라 서버를 띄우고 끈다.
+
+## 6. 핵심 결정
+
+결정 기록(ADR)은 [docs/adr/](docs/adr/)에 있다.
+
+1. 시험용 연산(`x-test-only`)은 일반 빌드에서 404 — 검토 모드 분리
+2. 멱등 응답은 `structuredClone`으로 저장 · 같은 키 다시 보내기를 게이트로 확인
+3. 같은 출처 백엔드 연결은 rewrites 대신 Next Proxy로(공유 비밀 머리글)
+4. 백엔드 모드에서 목 호출을 막는 guard
+5. 흐름 시험은 세 엔진(크롬 · 파이어폭스 · 웹킷)에서
+6. CSP는 nonce + `strict-dynamic`
+
+## 7. 문서
+
+| 문서 | 내용 |
+| --- | --- |
+| [docs/화면-정리.md](docs/화면-정리.md) | 화면 목록과 화면별 정리 |
+| [docs/레이아웃-근거.md](docs/레이아웃-근거.md) | 레이아웃 · 프리셋을 고른 근거 |
+| [docs/용어-점검.md](docs/용어-점검.md) | 화면 용어 점검(`check:terms`의 근거) |
+| [docs/데모-배포.md](docs/데모-배포.md) | 데모 배포 환경 변수 · 가상 회사 값 자리 |
+| [CHANGELOG.md](CHANGELOG.md) | 계약 변경 기록(UW-01 ~) |
+
+## 8. 라이선스
+
+MIT — [LICENSE](LICENSE).
