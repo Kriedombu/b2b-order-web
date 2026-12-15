@@ -1,4 +1,4 @@
-// 사이트 값은 이 파일 한 곳에만 둔다 — 가상 회사 대런패키징의 거래처 주문. 화면 주소는 docs/화면-정리.md
+// 사이트 값은 이 파일 한 곳에만 둔다 — 가상 회사 대런패키징의 거래처 주문. 화면 주소는 README.md의 「화면」 표
 
 import type { ShellSite } from "@/components/presets/types"
 
