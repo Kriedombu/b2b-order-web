@@ -4,6 +4,8 @@
 
 > 포트폴리오용 프로젝트다. 회사 · 거래처 · 상품은 모두 지어낸 것이다.
 
+**데모:** https://b2b-demo-web.vercel.app · 관리자 화면 https://b2b-demo-admin.vercel.app
+
 ## 1. 무엇
 
 세 레포가 API 계약 파일 하나를 경계로 나뉜다. 모노레포로 묶지 않는다.
