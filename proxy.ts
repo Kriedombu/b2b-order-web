@@ -1,4 +1,4 @@
-// 같은 출처 연결(수주 워크플로 「용어」) — 브라우저는 이 사이트의 /api만 부르고, 백엔드 모드(lib/api/backend.ts)면 여기서 백엔드로 넘긴다
+// 같은 출처 연결(개발 절차 「용어」) — 브라우저는 이 사이트의 /api만 부르고, 백엔드 모드(lib/api/backend.ts)면 여기서 백엔드로 넘긴다
 // next.config의 rewrites(beforeFiles)가 아니라 Proxy인 까닭: rewrites는 요청 머리글을 더하지 못한다 — 공유 비밀 머리글을 실어야 한다.
 //   Proxy는 rewrite 대상에 요청 머리글을 실을 수 있다(node_modules/next/dist/docs 01-app/03-api-reference/03-file-conventions/proxy.md 「NextResponse」 ·
 //   「Setting Headers」) · 실행 순서가 beforeFiles rewrites 앞이고 파일 라우트(app/api 목 Route Handler) 앞이다(같은 문서 「Execution order」)

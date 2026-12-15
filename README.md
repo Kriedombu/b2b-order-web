@@ -2,6 +2,8 @@
 
 가상 회사 **대런패키징**(Darren Packaging · 가상 회사)의 B2B 주문 · 견적 사용자 웹 — 거래처가 상품을 찾고, 장바구니로 주문하거나 견적함으로 견적을 요청하고, 받은 견적서를 주문으로 바꾸고, 주문 · 결제 · 배송 · 문의를 확인하는 화면이다. 데이터는 API 계약(OpenAPI)에서 생성한 타입으로만 다루고, 백엔드 없이도 같은 계약을 따르는 목 API로 모든 화면이 돈다.
 
+> 포트폴리오용 프로젝트다. 회사 · 거래처 · 상품은 모두 지어낸 것이다.
+
 ## 1. 무엇
 
 세 레포가 API 계약 파일 하나를 경계로 나뉜다. 모노레포로 묶지 않는다.
@@ -9,8 +11,8 @@
 | 레포 | 역할 |
 | --- | --- |
 | `b2b-order-web`(이 레포) | 사용자 웹 — 거래처 화면(상품 · 장바구니 · 견적함 · 주문서 · 마이페이지 · 고객센터) |
-| `b2b-order-admin` | 어드민 웹 — 담당자 화면(거래처 승인 · 상품 · 가격 · 견적 · 주문 · 결제 처리) |
-| `b2b-order-backend` | 백엔드 — API 구현 · DB · **계약 원본**(`contract/openapi.yaml`) |
+| [`b2b-order-admin`](https://github.com/Kriedombu/b2b-order-admin) | 어드민 웹 — 담당자 화면(거래처 승인 · 상품 · 가격 · 견적 · 주문 · 결제 처리) |
+| [`b2b-order-backend`](https://github.com/Kriedombu/b2b-order-backend) | 백엔드 — API 구현 · DB · **계약 원본**(`contract/openapi.yaml`) |
 
 이 레포의 `contract/openapi.yaml`은 백엔드 원본과 바이트까지 같은 사본이다. 계약이 바뀐 기록은 [CHANGELOG.md](CHANGELOG.md)에 있다.
 

@@ -37,7 +37,7 @@ function answers(host, port) {
   })
 }
 
-/** 판정 표 기준 주소(W4b — 수주 워크플로 「판정 표」 기준 주소 셋): FLOW_BASE가 있으면 판정 표(envName "FLOW_PORT")는 서버를 띄우지 않고 그 주소를 쓴다.
+/** 판정 표 기준 주소(W4b — 개발 절차 「판정 표」 기준 주소 셋): FLOW_BASE가 있으면 판정 표(envName "FLOW_PORT")는 서버를 띄우지 않고 그 주소를 쓴다.
  *  백엔드 직접 = 백엔드 주소(예 http://127.0.0.1:18081 — 계약 연산은 그 아래 /api). 목 · Next 경유는 비워 둔다(빈 포트에 next start — Next 경유면 API_BACKEND_URL을 함께 · lib/api/backend.ts)
  *  표 · 실행기(잠긴 파일)는 그대로 — 기준 주소만 여기서 고른다 */
 async function externalBase(envName) {

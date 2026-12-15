@@ -1,7 +1,7 @@
 "use client"
 
 // 검색 칸 글 훅 — 화면 없는 동작 한 벌(7차 고침 #7 · 2026-11-15).
-// 원본 = 사용자 웹(ddd-b2b-order-web lib/use-search-text.ts) · 어드민은 바이트 사본(check:copies) — 사본을 고치지 않는다(고칠 것은 원본에서 · 사본을 다시 받는다).
+// 원본 = 사용자 웹(b2b-order-web lib/use-search-text.ts) · 어드민은 바이트 사본(check:copies) — 사본을 고치지 않는다(고칠 것은 원본에서 · 사본을 다시 받는다).
 // 그래서 react 말고는 import하지 않는다(경로 별칭 · 문구 · 부품 라이브러리 없음 — 두 레포에서 바이트 그대로 돈다).
 // 어드민 components/kit/instant-search.ts의 useInstantSearch(목록 거르기)와 이름이 겹치지 않게 useSearchText.
 //
